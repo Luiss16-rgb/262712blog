@@ -8,4 +8,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });
 
+Route::livewire('/posts', 'pages::post.index')
+    ->middleware(['auth'])
+    ->name('posts.index');
+
 require __DIR__.'/settings.php';
