@@ -1,9 +1,11 @@
 <?php
 
 use Livewire\Component;
+use Livewire\WithPagination;
+use Livewire\Attributes\Title;
 
-new class extends Component {
-    //
+new #[Title('Posts')] class extends Component {
+    use WithPagination;
 };
 ?>
 
@@ -11,15 +13,14 @@ new class extends Component {
     <flux:heading size="2xl">Posts Para Si</flux:heading>
     <flux:text class="mt-2">Encontre aqui os posts que você criou.</flux:text>
 
-    <flux:modal.trigger name="edit-profile">
-        <flux:button>Click me!</flux:button>
+    <flux:modal.trigger name="create-post">
+        <flux:button>Criar Post</flux:button>
     </flux:modal.trigger>
-    <flux:modal name="edit-profile" class="md:w-96">
-        <div class="space-y-6">
-            <div>
-                <flux:heading size="lg">O que é um Modal?</flux:heading>
-                <flux:text class="mt-2">O que vê na tela é um Modal</flux:text>
-            </div>
-        </div>
-    </flux:modal>
+
+    <livewire:post.create />
+
+    @persist('toast')
+        <flux:toast />
+    @endpersist
+
 </div>
